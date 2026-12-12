@@ -1,58 +1,43 @@
-#include <stdlib.h>
 #include "lists.h"
+#include <stdlib.h>
 
 /**
- * insert_dnodeint_at_index - Inserts a node at a given position.
- * @h: Address of the head pointer.
- * @idx: Index where the new node should be added.
- * @n: Value to store in the new node.
+ * insert_dnodeint_at_index - inserts a new node at a given position
+ * @h: double pointer to the head of the list
+ * @idx: index of the list where the new node should be added
+ * @n: integer to store in the new node
  *
- * Return: Address of the new node, or NULL on failure.
+ * Return: the address of the new node, or NULL if it failed
  */
 dlistint_t *insert_dnodeint_at_index(dlistint_t **h, unsigned int idx, int n)
 {
-	dlistint_t *current;
-	dlistint_t *new_node;
+	dlistint_t *new, *temp = *h;
 	unsigned int i = 0;
 
-	if (h == NULL)
-		return (NULL);
-
 	if (idx == 0)
-	{
-		new_node = malloc(sizeof(dlistint_t));
-		if (new_node == NULL)
-			return (NULL);
+		return (add_dnodeint(h, n));
 
-		new_node->n = n;
-		new_node->prev = NULL;
-		new_node->next = *h;
-		if (*h != NULL)
-			(*h)->prev = new_node;
-		*h = new_node;
-		return (new_node);
-	}
-
-	current = *h;
-	while (current != NULL && i < idx - 1)
+	while (temp != NULL && i < idx - 1)
 	{
-		current = current->next;
+		temp = temp->next;
 		i++;
 	}
-	if (current == NULL)
+
+	if (temp == NULL)
 		return (NULL);
 
-	new_node = malloc(sizeof(dlistint_t));
-	if (new_node == NULL)
+	if (temp->next == NULL)
+		return (add_dnodeint_end(h, n));
+
+	new = malloc(sizeof(dlistint_t));
+	if (new == NULL)
 		return (NULL);
 
-	new_node->n = n;
-	new_node->prev = current;
-	new_node->next = current->next;
+	new->n = n;
+	new->next = temp->next;
+	new->prev = temp;
+	temp->next->prev = new;
+	temp->next = new;
 
-	if (current->next != NULL)
-		current->next->prev = new_node;
-	current->next = new_node;
-
-	return (new_node);
+	return (new);
 }
