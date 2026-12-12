@@ -11,15 +11,15 @@
  */
 int main(int argc, char **argv)
 {
-	const char *table =
-		"A-CHRDw87lNS0E9B2TibgpnMVys5Xzvt"
-		"OGJcYLU+4mjW6fxqZeF3Qa1rPhdKIouk";
+	char table[65];
 	const char *u;
 	int len, i, sum = 0, prod = 1, mx, sq = 0, r = 0;
 	char key[7];
 
 	if (argc < 2)
 		return (1);
+	strcpy(table, "A-CHRDw87lNS0E9B2TibgpnMVys5Xzvt");
+	strcat(table, "OGJcYLU+4mjW6fxqZeF3Qa1rPhdKIouk");
 	u = argv[1];
 	len = (int)strlen(u);
 	mx = (char)u[0];
