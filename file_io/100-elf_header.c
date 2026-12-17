@@ -1,3 +1,4 @@
+#include <elf.h>
 #include <fcntl.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -70,7 +71,7 @@ void print_ident(unsigned char *h)
 	else
 		printf("<unknown: %x>\n", h[5]);
 	printf("  %-35s%d", "Version:", h[6]);
-	if (h[6] == 1)
+	if (h[6] == EV_CURRENT)
 		printf(" (current)");
 	printf("\n");
 }
